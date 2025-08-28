@@ -18,7 +18,7 @@ export default function Navbar() {
         <img src={logo} alt="Logo" style={{ height: 40 }} />
         </div>
   
-        {/* Right: Nav Links / Buttons */}
+        {/* Right: text */}
         <div style={{ display: "flex", gap: 5 }}>
          <span style={{color: "white", fontSize: "12px", marginRight: 0, paddingRight: "0px" }}> Hello,</span>
          <span style={{ color: "white" , fontWeight: "bold", fontSize: "12px", marginLeft: 0, paddingLeft: "0px" }}>Mohammed Omer</span>

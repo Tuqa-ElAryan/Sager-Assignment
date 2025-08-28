@@ -41,82 +41,82 @@ export default function Sidebar() {
 
       <div style={{ flex: 1, overflow: "auto" }}>
       <List
-  itemLayout="horizontal"
-  dataSource={filtered}
-  renderItem={(d) => {
-    const allowed = isAllowed(d.registration);
-    const isSelected = selectedId === d.id;
-    const droneName = allowed ? "DJI Mini 3 Pro" : "DJI Mavic 3 Pro";
+        itemLayout="horizontal"
+        dataSource={filtered}
+        renderItem={(d) => {
+          const allowed = isAllowed(d.registration);
+          const isSelected = selectedId === d.id;
+          const droneName = allowed ? "DJI Mini 3 Pro" : "DJI Mavic 3 Pro";
 
-    return (
-      <List.Item
-        onClick={() => select(d.id)}
-        style={{
-          cursor: "pointer",
-          padding: "12px 16px",
-          background: isSelected ? "#1c1c1c" : "transparent",
-          borderBottom: "1px solid #262626",
-        }}
-      >
-        <List.Item.Meta
-          title={
-            <div
+          return (
+            <List.Item
+              onClick={() => select(d.id)}
               style={{
-                display: "flex",
-                justifyContent: "flex-start",
-                alignItems: "center",
-                fontWeight: 600,
-                fontSize: 16,
-                color: "#eee",
+                cursor: "pointer",
+                padding: "12px 16px",
+                background: isSelected ? "#1c1c1c" : "transparent",
+                borderBottom: "1px solid #262626",
               }}
             >
-              {droneName}
-            </div>
-          }
-          description={
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr auto", // 3 columns
-                rowGap: 6,
-                columnGap: 12,
-                alignItems: "center",
-              }}
-            >
-              {/* Row 1: labels */}
-              <span style={{ fontSize: 11, color: "#888" }}>Serial #</span>
-              <span style={{ fontSize: 11, color: "#888" }}>Registration #</span>
-              <span style={{ fontSize: 11, color: "#888" }}></span>
+              <List.Item.Meta
+                title={
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "flex-start",
+                      alignItems: "center",
+                      fontWeight: 600,
+                      fontSize: 16,
+                      color: "#eee",
+                    }}
+                  >
+                    {droneName}
+                  </div>
+                }
+                description={
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr 1fr auto", 
+                      rowGap: 6,
+                      columnGap: 12,
+                      alignItems: "center",
+                    }}
+                  >
+                    {/* Row 1: labels */}
+                    <span style={{ fontSize: 11, color: "#888" }}>Serial #</span>
+                    <span style={{ fontSize: 11, color: "#888" }}>Registration #</span>
+                    <span style={{ fontSize: 11, color: "#888" }}></span>
 
-              {/* Row 2: values */}
-              <span style={{ fontSize: 12, color: "#ddd" }}>{d.serial}</span>
-              <span style={{ fontSize: 12, color: "#ddd" }}>{d.registration}</span>
-              <div
-                style={{
-                  width: 14,          // bigger circle
-                  height: 14,
-                  borderRadius: "50%",
-                  backgroundColor: allowed ? "#52c41a" : "#ff4d4f", // green or red
-                  marginLeft: "auto",
-                }}
+                    {/* Row 2: values */}
+                    <span style={{ fontSize: 12, color: "#ddd" }}>{d.serial}</span>
+                    <span style={{ fontSize: 12, color: "#ddd" }}>{d.registration}</span>
+                    <div
+                      style={{
+                        width: 14,          
+                        height: 14,
+                        borderRadius: "50%",
+                        backgroundColor: allowed ? "#52c41a" : "#ff4d4f", 
+                        marginLeft: "auto",
+                      }}
+                    />
+
+                    {/* Row 3: labels */}
+                    <span style={{ fontSize: 11, color: "#888" }}>Pilot</span>
+                    <span style={{ fontSize: 11, color: "#888" }}>Organization</span>
+                    <span></span> {/* empty cell for alignment */}
+
+                    {/* Row 4: values */}
+                    <span style={{ fontSize: 12, color: "#ddd" }}>{d.pilot}</span>
+                    <span style={{ fontSize: 12, color: "#ddd" }}>{d.organization}</span>
+                    <span></span>
+                  </div>
+                }
               />
-
-              {/* Row 3: labels */}
-              <span style={{ fontSize: 11, color: "#888" }}>Pilot</span>
-              <span style={{ fontSize: 11, color: "#888" }}>Organization</span>
-              <span></span> {/* empty cell for alignment */}
-
-              {/* Row 4: values */}
-              <span style={{ fontSize: 12, color: "#ddd" }}>{d.pilot}</span>
-              <span style={{ fontSize: 12, color: "#ddd" }}>{d.organization}</span>
-              <span></span>
-            </div>
-          }
-        />
-      </List.Item>
-    );
-  }}
-/>
+            </List.Item>
+          );
+        }}
+      />
 
 
 
